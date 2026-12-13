@@ -2,7 +2,7 @@
 
 > **Students:** HZ's Video Game Library
 
-**Live site:** https://your-app-name.onrender.com
+**Live site:** (https://hzgame-library.onrender.com/)
 **Built by:** Herman Zheng, CIS 4720
 
 This site keeps track of my video game library, details of each game as well as my time spent playing each game
