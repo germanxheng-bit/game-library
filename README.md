@@ -13,9 +13,9 @@ This site keeps track of my video game library, details of each game as well as 
 
 | Table | What one row is |
 |---|---|
-| table_one | ... |
-| table_two | ... |
-| table_three | ... |
+| studios | One game development studio, with its country and founding year |
+| games | One game in the library, linked to the studio that made it |
+| play_sessions | One time a game was played, with the date, hours and notes |
 
 ---
 
