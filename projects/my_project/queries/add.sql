@@ -7,3 +7,6 @@
    The library version: projects/library_example/queries/add.sql
    Write your SQL below this comment. */
 
+-- save the form as a new game
+INSERT INTO games (title, studio_id, genre, release_year, platform)
+VALUES (:title, :studio_id, :genre, :release_year, :platform);

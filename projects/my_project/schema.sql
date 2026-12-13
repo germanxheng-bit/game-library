@@ -22,3 +22,47 @@
    Write your CREATE TABLE statements below this line.
    ========================================================================== */
 
+-- Parent table first. Each studio once. INTEGER PRIMARY KEY makes SQLite number the rows
+-- for us, the way AUTO_INCREMENT does in MySQL.
+CREATE TABLE studios (
+    studio_id  INTEGER PRIMARY KEY,
+    name       TEXT NOT NULL,
+    country    TEXT,
+    founded_year  INTEGER
+);
+
+-- Each game once. studio_id is a foreign key: it must match a studio.
+CREATE TABLE games (
+    game_id         INTEGER PRIMARY KEY,
+    title           TEXT NOT NULL,
+    studio_id       INTEGER NOT NULL,
+    genre           TEXT,
+    release_year    INTEGER,
+    platform       TEXT,
+    FOREIGN KEY (studio_id) REFERENCES studios(studio_id)
+);
+
+-- Each play session once. Two foreign keys link a game to a session.
+CREATE TABLE play_sessions (
+    session_id      INTEGER PRIMARY KEY,
+    game_id         INTEGER NOT NULL,
+    played_on        TEXT NOT NULL,
+    hours_played    REAL NOT NULL,
+    notes           TEXT,
+    FOREIGN KEY (game_id) REFERENCES games(game_id)
+);
+
+-- each game joined to its studio once, so other queries stay short.
+CREATE VIEW game_catalog AS
+SELECT g.game_id, g.title, g.genre, g.release_year, g.platform
+FROM games g
+JOIN studios s ON s.studio_id = g.studio_id;
+
+-- do not allow a game that has a release year in the future
+CREATE TRIGGER check_game_year
+BEFORE INSERT ON games
+FOR EACH ROW
+WHEN NEW.release_year > strftime('%Y', 'now')
+BEGIN
+    SELECT RAISE(ABORT, 'Release year cannot be in the future');
+END;

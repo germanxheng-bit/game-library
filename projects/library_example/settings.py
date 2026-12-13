@@ -21,8 +21,8 @@ DETAIL_RELATED_EMPTY = "This book has never been borrowed."
 
 SEARCH_HINT = "Search by title, author, or genre"
 
-REPORT_TITLE = "Books by genre"
-REPORT_INTRO = "How many books the library has in each genre, and how long they are on average."
+REPORT_TITLE = "Hours by genre"
+REPORT_INTRO = "How many games I have in each genre and how long I've played them."
 
 ADD_TITLE = "Add a book"
 

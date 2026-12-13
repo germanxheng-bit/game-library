@@ -1,11 +1,11 @@
 # My Capstone Project
 
-> **Students:** fill in this top section in Part 4, Step 13 of the guide. Replace everything in this box.
+> **Students:** HZ's Video Game Library
 
 **Live site:** https://your-app-name.onrender.com
-**Built by:** Your Name, CIS 4720
+**Built by:** Herman Zheng, CIS 4720
 
-One or two sentences about what your site keeps track of and who would use it.
+This site keeps track of my video game library, details of each game as well as my time spent playing each game
 
 **Database design**
 

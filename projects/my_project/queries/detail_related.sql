@@ -6,3 +6,10 @@
    The library version: projects/library_example/queries/detail_related.sql
    Write your SQL below this comment. */
 
+-- every play session for this game, newest first
+SELECT played_on AS "Date",
+       hours_played AS "Hours",
+       notes AS "Notes"
+FROM play_sessions
+WHERE game_id = :id
+ORDER BY played_on DESC;
